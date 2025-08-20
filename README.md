@@ -66,7 +66,7 @@ clitools ts-comments-adv
 
 **Opções disponíveis:**
 
-```bash
+````bash
 # Analisa arquivos staged (preparados para commit)
 clitools ts-comments-adv --staged
 
@@ -76,12 +76,55 @@ clitools ts-comments-adv --commit HEAD~1
 # Mostra os comentários específicos adicionados
 clitools ts-comments-adv --detailed
 
+**Opções disponíveis:**
+
+```bash
+# Analisa arquivos staged (preparados para commit)
+clitools ts-comments-adv --staged
+
+# Compara com um commit específico
+clitools ts-comments-adv --commit HEAD~1
+
+# 🆕 Compara com origin/develop (mais comum)
+clitools ts-comments-adv --origin-develop
+
+# 🆕 Compara com origin/main
+clitools ts-comments-adv --origin-main
+
+# 🆕 Compara com qualquer branch
+clitools ts-comments-adv --branch feature/nova-funcionalidade
+
+# Mostra os comentários específicos adicionados
+clitools ts-comments-adv --detailed
+
 # Inclui arquivos JavaScript (.js, .jsx) além dos TypeScript
 clitools ts-comments-adv --include-js
 
 # Combinando opções
-clitools ts-comments-adv --staged --detailed --include-js
+clitools ts-comments-adv --origin-develop --detailed --include-js
+````
+
+### 🌟 Novos Recursos: Comparação com Branches
+
+A versão avançada agora suporta comparação direta com branches remotas:
+
+```bash
+# Shortcuts convenientes
+clitools ts-comments-adv --origin-develop     # Compara com origin/develop
+clitools ts-comments-adv --origin-main        # Compara com origin/main
+
+# Comparação genérica
+clitools ts-comments-adv --branch origin/develop
+clitools ts-comments-adv --branch main
+clitools ts-comments-adv --branch feature/xyz
 ```
+
+**Funcionalidades incluídas:**
+
+- ✅ **Fetch automático** de branches remotas
+- ✅ **Validação** de existência da branch
+- ✅ **Shortcuts** para branches comuns (origin/develop, origin/main)
+- ✅ **Listagem** de branches disponíveis em caso de erro
 
 ## Funcionalidades
 
