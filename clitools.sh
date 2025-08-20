@@ -54,6 +54,9 @@ show_help() {
                     "count_lines")
                         echo -e "  ${GREEN}count-lines${NC}         Conta linhas de código em arquivos Python"
                         ;;
+                    "git_diff_yaml")
+                        echo -e "  ${GREEN}diff-yaml${NC}           Gera diff entre branches em formato YAML"
+                        ;;
                     *)
                         # Para scripts futuros, mostra o nome genérico
                         echo -e "  ${GREEN}${script_name}${NC}         Script: $(basename "$script")"
@@ -74,7 +77,10 @@ show_help() {
     echo -e "${YELLOW}Exemplos:${NC}"
     echo -e "  ${CYAN}$TOOL_NAME ts-comments${NC}                    # Executa filtro básico"
     echo -e "  ${CYAN}$TOOL_NAME ts-comments-adv --staged${NC}       # Executa filtro avançado"
+    echo -e "  ${CYAN}$TOOL_NAME ts-comments-adv --origin-develop${NC} # Compara com origin/develop"
     echo -e "  ${CYAN}$TOOL_NAME count-lines --recursive${NC}        # Conta linhas de código Python"
+    echo -e "  ${CYAN}$TOOL_NAME diff-yaml main develop${NC}         # Gera diff YAML entre branches"
+    echo -e "  ${CYAN}$TOOL_NAME diff-yaml --list-branches${NC}      # Lista branches disponíveis"
     echo -e "  ${CYAN}$TOOL_NAME ts-comments-adv --help${NC}         # Mostra ajuda do script específico"
     echo ""
 }
@@ -212,6 +218,9 @@ run_script() {
             ;;
         "count-lines")
             python3 "$SCRIPT_DIR/count_lines.py" $args
+            ;;
+        "diff-yaml")
+            python3 "$SCRIPT_DIR/git_diff_yaml.py" $args
             ;;
         *)
             echo -e "${RED}❌ Comando não reconhecido: $command${NC}"
